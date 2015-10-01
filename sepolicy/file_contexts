@@ -5,6 +5,8 @@
 /sys/devices/leds-qpnp-(.*)?/leds(/.*)?                     u:object_r:sysfs_leds:s0
 /sys/devices/mdp(.*)/qcom,mdss_fb_primary(.*)/leds(/.*)?    u:object_r:sysfs_leds:s0
 
+/sys/devices/mdp\.0/qcom,mdss_fb_primary\.[a-z0-9]+/leds/lcd-backlight(/.*)?  u:object_r:sysfs_graphics:s0
+
 /(vendor|system/vendor)/bin/init\.qcom\.fm\.sh              u:object_r:qti_init_shell_exec:s0
 
 /sys/devices/qpnp-bms-(.*)?/power_supply/bms(/.*)?          u:object_r:sysfs_battery_supply:s0

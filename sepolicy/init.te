@@ -3,3 +3,5 @@ allow init debugfs:file write;
 
 allow init hal_power_default_exec:process { rlimitinh transition };
 
+# Allow init to set lcd-backlight trigger
+allow init sysfs_graphics:file rw_file_perms;
