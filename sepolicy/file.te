@@ -1,1 +1,2 @@
 type sensor_calibration_file, file_type;
+type persist_phoneid_file, file_type;

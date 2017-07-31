@@ -7,4 +7,7 @@
 
 /(vendor|system/vendor)/bin/init\.qcom\.fm\.sh              u:object_r:qti_init_shell_exec:s0
 
-/sys/devices/qpnp-bms-(.*)?/power_supply/bms(/.*)?                                   u:object_r:sysfs_battery_supply:s0
+/sys/devices/qpnp-bms-(.*)?/power_supply/bms(/.*)?          u:object_r:sysfs_battery_supply:s0
+
+# Assembly number file
+/persist/phoneid.bin                                        u:object_r:persist_phoneid_file:s0
