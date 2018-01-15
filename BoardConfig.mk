@@ -106,9 +106,6 @@ TARGET_HAVE_HDMI_OUT := false
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
 
-#GPS
-TARGET_NO_RPC := true
-
 # Graphics
 # Enables Adreno RS driver
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
