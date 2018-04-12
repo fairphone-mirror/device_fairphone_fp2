@@ -16,6 +16,7 @@
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_BOARD_PLATFORM := msm8974
+TARGET_BOARD_PLATFORM_GPU := qcom-adreno330
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := krait
@@ -47,9 +48,12 @@ TARGET_KRAIT_BIONIC_PLDSIZE := 64
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_HW_DISK_ENCRYPTION := false
 
+# TARGET_COMPILE_WITH_MSM_KERNEL := true
+# TARGET_HAS_QC_KERNEL_SOURCE := true
 TARGET_KERNEL_APPEND_DTB := false
-TARGET_COMPILE_WITH_MSM_KERNEL := true
-TARGET_HAS_QC_KERNEL_SOURCE := true
+TARGET_KERNEL_ARCH := arm
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-linux-androideabi-
+TARGET_KERNEL_SOURCE := kernel/fairphone/msm8974
 
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 
@@ -59,7 +63,7 @@ NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 MAX_EGL_CACHE_KEY_SIZE := 12*1024
 MAX_EGL_CACHE_SIZE := 2048*1024
 
-TARGET_RECOVERY_FSTAB := device/fairphone/fp2/recovery.fstab
+TARGET_RECOVERY_FSTAB := device/fairphone/fp2/root/fstab.qcom
 
 TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/fp2 # Needed?
 
@@ -71,9 +75,16 @@ BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
 BOARD_RAMDISK_OFFSET     := 0x02000000
 
 ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
+$(warning Kernel serial console enabled)
+BOARD_KERNEL_CMDLINE := earlyprintk=msm_hsl_uart,0x78b0000 console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
+
+#TODO what does this need to be?
+TARGET_KERNEL_CONFIG := aosp_userdebug_FP2_defconfig
 else
 BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
+
+#TODO what does this need to be?
+TARGET_KERNEL_CONFIG := aosp_FP2_defconfig
 endif
 
 
@@ -95,3 +106,137 @@ BOARD_EGL_CFG := device/fairphone/fp2/egl.cfg
 BOARD_SEPOLICY_DIRS += device/fairphone/fp2/sepolicy
 
 BOARD_KERNEL_SEPARATED_DT := true
+
+# QCOM hardware
+BOARD_USES_QCOM_HARDWARE := true
+
+
+
+# TODO Review and add/remove?
+
+
+# Added to indicate that protobuf-c is supported in this build
+PROTOBUF_SUPPORTED := true
+
+# Lights
+TARGET_PROVIDES_LIBLIGHT := true
+
+# QCOM hardware
+# BOARD_USES_QCOM_HARDWARE := true
+
+# Audio
+AUDIO_FEATURE_ENABLED_COMPRESS_VOIP := false
+AUDIO_FEATURE_ENABLED_HWDEP_CAL := true
+AUDIO_FEATURE_ENABLED_LOW_LATENCY_CAPTURE := true
+AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
+AUDIO_FEATURE_ENABLED_NEW_SAMPLE_RATE := true
+AUDIO_FEATURE_LOW_LATENCY_PRIMARY := true
+BOARD_USES_ALSA_AUDIO := true
+USE_CUSTOM_AUDIO_POLICY := 1
+
+# Camera
+BOARD_GLOBAL_CFLAGS += -DCAMERA_VENDOR_L_COMPAT
+TARGET_HAS_LEGACY_CAMERA_HAL1 := true
+TARGET_USE_COMPAT_GRALLOC_ALIGN := true
+#USE_DEVICE_SPECIFIC_CAMERA := false
+BOARD_QTI_CAMERA_32BIT_ONLY := true
+
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    camera2.portability.force_api=1
+
+# Graphics
+MAX_EGL_CACHE_KEY_SIZE := 12*1024
+MAX_EGL_CACHE_SIZE := 2048*1024
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
+TARGET_USES_ION := true
+TARGET_USES_NEW_ION_API := true
+USE_OPENGL_RENDERER := true
+
+# Encryption
+TARGET_HW_DISK_ENCRYPTION := false
+
+# Bluetooth
+BOARD_HAVE_BLUETOOTH := true
+BOARD_HAVE_BLUETOOTH_QCOM := true
+BLUETOOTH_HCI_USE_MCT := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/fairphone/fp2/bluetooth
+QCOM_BT_USE_SMD_TTY := true
+FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
+
+# ANT+
+BOARD_ANT_WIRELESS_DEVICE := "vfs-prerelease"
+
+# Wifi
+BOARD_HAS_QCOM_WLAN              := true
+BOARD_HAS_QCOM_WLAN_SDK          := true
+BOARD_WLAN_DEVICE                := qcwcn
+BOARD_WPA_SUPPLICANT_DRIVER      := NL80211
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
+BOARD_HOSTAPD_DRIVER             := NL80211
+BOARD_HOSTAPD_PRIVATE_LIB        := lib_driver_cmd_qcwcn
+WIFI_DRIVER_FW_PATH_STA          := "sta"
+WIFI_DRIVER_FW_PATH_AP           := "ap"
+WPA_SUPPLICANT_VERSION           := VER_0_8_X
+
+TARGET_USES_QCOM_WCNSS_QMI := true
+
+# Radio
+TARGET_RIL_VARIANT := caf
+BOARD_RIL_CLASS := ../../../device/fairphone/fp2/ril/
+
+# GPS
+BOARD_VENDOR_QCOM_LOC_PDK_FEATURE_SET := true
+USE_DEVICE_SPECIFIC_GPS := true
+USE_DEVICE_SPECIFIC_LOC_API := true
+TARGET_NO_RPC := true
+
+# SELinux
+include device/qcom/sepolicy/sepolicy.mk
+BOARD_SEPOLICY_DIRS += \
+    $(DEVICE_PATH)/sepolicy
+
+# CM Hardware
+BOARD_USES_CYANOGEN_HARDWARE := false
+#BOARD_HARDWARE_CLASS += \
+#    hardware/cyanogen/cmhw
+BACKLIGHT_PATH=/sys/class/leds/lcd-backlight/brightness
+
+# QCOM Power
+TARGET_POWERHAL_VARIANT := qcom
+
+# FM
+AUDIO_FEATURE_ENABLED_FM_POWER_OPT := true
+BOARD_HAVE_QCOM_FM := true
+TARGET_FM_LEGACY_PATCHLOADER := true
+
+# Init
+TARGET_INIT_VENDOR_LIB := libinit_msm8974
+TARGET_RECOVERY_DEVICE_MODULES := libinit_msm8974
+
+# Malloc
+MALLOC_SVELTE := true
+
+# TWRP
+ifeq ($(WITH_TWRP),true)
+$(warning Using TWRP)
+TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)/twrp
+TARGET_RECOVERY_QCOM_RTC_FIX := true
+TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/msm_dwc3/f9200000.dwc3/gadget/lun%d/file"
+TW_INCLUDE_CRYPTO := true
+TW_MTP_DEVICE := "/dev/mtp_usb"
+TW_NO_LEGACY_PROPS := true
+TW_THEME := portrait_hdpi
+TW_USE_TOOLBOX := true
+TW_CRYPTO_USE_SYSTEM_VOLD := true
+TW_NO_USB_STORAGE := false
+TW_NO_EXFAT := true
+TW_NO_EXFAT_FUSE := true
+TWRP_INCLUDE_LOGCAT :=true
+#TW_OEM_BUILD := true
+endif
+
+WITHOUT_CHECK_API := true
+TARGET_DISABLE_CMSDK := true
+
+-include vendor/fairphone/fp2/BoardConfigVendor.mk

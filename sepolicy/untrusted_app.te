@@ -1,0 +1,5 @@
+# allow CTS to read the ro.adb.secure property to pass the test:
+# android.os.cts.UsbDebuggingTest#testUsbDebugging
+
+allow untrusted_app adbsecure_prop:file r_file_perms;
+allow untrusted_app sysfs_thermal:file r_file_perms;
