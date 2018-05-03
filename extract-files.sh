@@ -17,7 +17,7 @@
 
 set -e
 
-DEVICE=fp2
+DEVICE=FP2
 VENDOR=fairphone
 
 # Load extractutils and do some sanity checks

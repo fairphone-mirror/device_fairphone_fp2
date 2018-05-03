@@ -29,7 +29,7 @@ TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 TARGET_NO_RPC := true
 
-TARGET_BOOTLOADER_BOARD_NAME := fp2
+TARGET_BOOTLOADER_BOARD_NAME := FP2
 
 # Use signed boot and recovery image
 TARGET_BOOTIMG_SIGNED := true
@@ -61,9 +61,9 @@ NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 MAX_EGL_CACHE_KEY_SIZE := 12*1024
 MAX_EGL_CACHE_SIZE := 2048*1024
 
-TARGET_RECOVERY_FSTAB := device/fairphone/fp2/root/fstab.qcom
+TARGET_RECOVERY_FSTAB := device/fairphone/FP2/root/fstab.qcom
 
-TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/fp2 # Needed?
+TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/FP2 # Needed?
 
 TARGET_LDPRELOAD := libNimsWrap.so # Needed?
 
@@ -98,10 +98,10 @@ BOARD_PERSISTIMAGE_PARTITION_SIZE := 5242880
 BOARD_TOMBSTONESIMAGE_PARTITION_SIZE := 73400320
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
-BOARD_EGL_CFG := device/fairphone/fp2/egl.cfg
+BOARD_EGL_CFG := device/fairphone/FP2/egl.cfg
 
-# BOARD_SEPOLICY_DIRS := device/fairphone/fp2/sepolicy ?
-BOARD_SEPOLICY_DIRS += device/fairphone/fp2/sepolicy
+# BOARD_SEPOLICY_DIRS := device/fairphone/FP2/sepolicy ?
+BOARD_SEPOLICY_DIRS += device/fairphone/FP2/sepolicy
 
 BOARD_KERNEL_SEPARATED_DT := true
 
@@ -158,7 +158,7 @@ TARGET_HW_DISK_ENCRYPTION := false
 BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_QCOM := true
 BLUETOOTH_HCI_USE_MCT := true
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/fairphone/fp2/bluetooth
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/fairphone/FP2/bluetooth
 QCOM_BT_USE_SMD_TTY := true
 FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 
@@ -181,7 +181,7 @@ TARGET_USES_QCOM_WCNSS_QMI := true
 
 # Radio
 TARGET_RIL_VARIANT := caf
-BOARD_RIL_CLASS := ../../../device/fairphone/fp2/ril/
+BOARD_RIL_CLASS := ../../../device/fairphone/FP2/ril/
 
 # GPS
 BOARD_VENDOR_QCOM_LOC_PDK_FEATURE_SET := true
@@ -237,4 +237,4 @@ endif
 WITHOUT_CHECK_API := true
 TARGET_DISABLE_CMSDK := true
 
--include vendor/fairphone/fp2/BoardConfigVendor.mk
+-include vendor/fairphone/FP2/BoardConfigVendor.mk
