@@ -55,8 +55,6 @@ TARGET_KERNEL_ARCH := arm
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-linux-androideabi-
 TARGET_KERNEL_SOURCE := kernel/fairphone/msm8974
 
-TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
-
 # Graphics
 TARGET_HARDWARE_3D := false
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
