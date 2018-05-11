@@ -216,8 +216,6 @@ TARGET_RECOVERY_DEVICE_MODULES := libinit_msm8974
 MALLOC_SVELTE := true
 
 # TWRP
-ifeq ($(WITH_TWRP),true)
-$(warning Using TWRP)
 TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)/twrp
 TARGET_RECOVERY_QCOM_RTC_FIX := true
 TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/msm_dwc3/f9200000.dwc3/gadget/lun%d/file"
@@ -225,14 +223,12 @@ TW_INCLUDE_CRYPTO := true
 TW_MTP_DEVICE := "/dev/mtp_usb"
 TW_NO_LEGACY_PROPS := true
 TW_THEME := portrait_hdpi
-TW_USE_TOOLBOX := true
 TW_CRYPTO_USE_SYSTEM_VOLD := true
 TW_NO_USB_STORAGE := false
 TW_NO_EXFAT := true
 TW_NO_EXFAT_FUSE := true
-TWRP_INCLUDE_LOGCAT :=true
-#TW_OEM_BUILD := true
-endif
+TWRP_INCLUDE_LOGCAT := true
+TW_OEM_BUILD := true
 
 WITHOUT_CHECK_API := true
 TARGET_DISABLE_CMSDK := true
