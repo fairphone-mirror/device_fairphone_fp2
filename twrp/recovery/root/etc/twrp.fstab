@@ -1,6 +1,8 @@
 /cache			ext4		/dev/block/platform/msm_sdcc.1/by-name/cache    flags=display="Cache"
 /data			ext4		/dev/block/platform/msm_sdcc.1/by-name/userdata	flags=display="Data";encryptable=footer;length=-16384
-/system		ext4		/dev/block/platform/msm_sdcc.1/by-name/system   flags=display="System"
+# Prevent TWRP from modifying the system partition
+# Workaround to allow for incremental OTA updates
+#/system     ext4        /dev/block/platform/msm_sdcc.1/by-name/system   flags=display="System"
 /boot			emmc		/dev/block/platform/msm_sdcc.1/by-name/boot     flags=display="Boot"
 /recovery		emmc		/dev/block/platform/msm_sdcc.1/by-name/recovery flags=display="Recovery";backup=1
 /misc			emmc		/dev/block/platform/msm_sdcc.1/by-name/pad
