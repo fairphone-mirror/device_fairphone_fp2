@@ -9,3 +9,7 @@
 
 # Assembly number file
 /persist/phoneid.bin u:object_r:persist_phoneid_file:s0
+
+# Fairphone misc settings files
+/data/misc/fairphone u:object_r:fp_misc_settings_file:s0
+/data/misc/fairphone/experimental_gles3 u:object_r:fp_misc_settings_file:s0
