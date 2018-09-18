@@ -1,4 +1,3 @@
-allow system_app adbsecure_prop:file r_file_perms;
 allow system_app persist_phoneid_file:file r_file_perms;
 
 # Sensors sockets

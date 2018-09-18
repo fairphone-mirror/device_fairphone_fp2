@@ -2,4 +2,3 @@
 r_dir_file(system_server, sysfs_usb_supply)
 allow system_server sysfs_usb_supply:file rw_file_perms;
 allow system_server diag_device:chr_file rw_file_perms;
-allow system_server adbsecure_prop:file r_file_perms;
