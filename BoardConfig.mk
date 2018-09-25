@@ -105,7 +105,6 @@ BOARD_EGL_CFG := device/fairphone/FP2/egl.cfg
 TARGET_HAVE_HDMI_OUT := false
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
-TARGET_USES_OVERLAY := true
 
 #GPS
 TARGET_NO_RPC := true
