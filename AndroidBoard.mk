@@ -127,6 +127,20 @@ $(shell mkdir -p $(TARGET_OUT_ETC)/firmware/wlan/prima; \
         $(TARGET_OUT_ETC)/firmware/wlan/prima/WCNSS_qcom_cfg.ini)
 
 endif
+
+#----------------------------------------------------------------------
+# Radio image
+#----------------------------------------------------------------------
+ifeq ($(TARGET_ADD_RADIO_FILES), true)
+
+# These are called radio files for historical reasons; they may have nothing to do with the device
+# radio (if present). They are simply opaque blobs of data the build system copies into the target
+# device.
+
+radio_files = $(wildcard $(LOCAL_PATH)/radio/*)
+$(foreach f, $(radio_files), $(call add-radio-file,radio/$(notdir $(f))))
+endif
+
 #----------------------------------------------------------------------
 # extra images
 #----------------------------------------------------------------------

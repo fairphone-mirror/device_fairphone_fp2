@@ -13,6 +13,8 @@ TARGET_KERNEL_APPEND_DTB := false
 
 TARGET_USES_AOSP := false
 
+TARGET_ADD_RADIO_FILES := true
+
 # Compile with msm kernel
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_HAS_QC_KERNEL_SOURCE := true
