@@ -64,7 +64,10 @@ MAX_EGL_CACHE_SIZE := 2048*1024
 
 TARGET_RECOVERY_FSTAB := device/fairphone/FP2/root/fstab.qcom
 
-TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/FP2 # Needed?
+# Include releasetools.py from this location
+# For details see docs/src/devices/tech/ota/device_code.jd:1001 or
+# https://source.android.com/devices/tech/ota/nonab/device_code#specify-module-location
+TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/FP2
 
 TARGET_LDPRELOAD := libNimsWrap.so # Needed?
 
