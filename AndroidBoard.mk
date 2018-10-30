@@ -1,4 +1,5 @@
-# LOCAL_PATH := $(call my-dir)
+LOCAL_PATH := $(call my-dir)
+include $(CLEAR_VARS)
 
 # #----------------------------------------------------------------------
 # # Compile Linux Kernel
@@ -24,25 +25,19 @@
 # 	$(TARGET_OUT_ETC)/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin; \
 # 	ln -sf /data/misc/wifi/WCNSS_qcom_cfg.ini \
 # 	$(TARGET_OUT_ETC)/firmware/wlan/prima/WCNSS_qcom_cfg.ini)
-#
-# #----------------------------------------------------------------------
-# # Radio files
-# #----------------------------------------------------------------------
-# ifeq ($(TARGET_ADD_RADIO_FILES), true)
-#
-# # radio_dir := $(LOCAL_PATH)/radio
-# # RADIO_FILES := $(shell cd $(radio_dir) ; ls)
-# # $(foreach f, $(RADIO_FILES), \
-# #     $(call add-radio-file,radio/$(f)))
-#
-#
-# # These are called radio files for historical reasons; they may have nothing to do with the device
-# # radio (if present). They are simply opaque blobs of data the build system copies into the target
-# # device.
-#
-# radio_files = $(wildcard $(LOCAL_PATH)/radio/*)
-# $(foreach f, $(radio_files), $(call add-radio-file,radio/$(f)))
-# endif
+
+#----------------------------------------------------------------------
+# Radio files
+#----------------------------------------------------------------------
+ifeq ($(TARGET_ADD_RADIO_FILES), true)
+
+# These are called radio files for historical reasons; they may have nothing to do with the device
+# radio (if present). They are simply opaque blobs of data the build system copies into the target
+# device.
+
+radio_files = $(wildcard $(LOCAL_PATH)/radio/*)
+$(foreach f, $(radio_files), $(call add-radio-file,radio/$(notdir $(f))))
+endif
 
 # TODO remove?
 #----------------------------------------------------------------------
@@ -59,8 +54,6 @@
 # ifeq ($(TARGET_DEVICE),FP2)
 
 # include $(call all-subdir-makefiles,$(LOCAL_PATH))
-
-include $(CLEAR_VARS)
 
 MODEM_IMAGES := \
     modem.b00 modem.b01 modem.b02 modem.b03 modem.b04 modem.b05 \
