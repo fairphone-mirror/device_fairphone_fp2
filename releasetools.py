@@ -1,5 +1,6 @@
 # Copyright (C) 2009 The Android Open Source Project
 # Copyright (c) 2011-2013, The Linux Foundation. All rights reserved.
+# Copyright (C) 2018 Fairphone B.V.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -139,7 +140,7 @@ def OTA_VerifyEnd(info, api_version, target_zip, source_zip=None):
     if src_files is not None:
       sf = src_files.get(fn, None)
 
-    full = getattr(info, 'full_radio', False) or sf is None or fn.endswith('.enc')
+    full = common.OPTIONS.full_radio or sf is None or fn.endswith('.enc')
     if not full:
       # no difference - skip this file
       if tf.sha1 == sf.sha1:
