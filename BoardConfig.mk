@@ -109,6 +109,9 @@ BOARD_KERNEL_SEPARATED_DT := true
 # QCOM hardware
 BOARD_USES_QCOM_HARDWARE := true
 
+# MSM related functionality for updater binary in OTA packages
+TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
+
 
 
 # TODO Review and add/remove?
