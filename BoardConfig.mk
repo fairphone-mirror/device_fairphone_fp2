@@ -97,6 +97,9 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x02000000U
 TARGET_USES_ION := true
 
+# Display Density
+TARGET_SCREEN_DENSITY := 440
+
 # HIDL
 DEVICE_MANIFEST_FILE := device/fairphone/FP2/manifest.xml
 ifeq ($(PRODUCT_FLAVOR), gms)
