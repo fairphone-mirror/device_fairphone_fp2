@@ -52,6 +52,7 @@ debug.hwui.use_buffer_age=false
 debug.mdpcomp.4k2kSplit=1
 debug.mdpcomp.idletime=9000
 debug.mdpcomp.logs=0
+debug.sf.enable_gl_backpressure=1
 debug.sf.hw=1
 persist.hwc.mdpcomp.enable=true
 
