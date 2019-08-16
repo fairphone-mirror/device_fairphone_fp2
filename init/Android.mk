@@ -5,9 +5,12 @@ include $(CLEAR_VARS)
 LOCAL_MODULE_TAGS := optional
 LOCAL_C_INCLUDES := \
     system/core/base/include \
-    system/core/init
+    system/core/init \
+    $(LOCAL_PATH)/../experimental_gles3
 LOCAL_CFLAGS := -Wall
-LOCAL_SRC_FILES := init_msm8974.cpp
+LOCAL_SRC_FILES := \
+	init_msm8974.cpp \
+	../experimental_gles3/init_gles_version.cpp
 ifneq ($(TARGET_LIBINIT_MSM8974_DEFINES_FILE),)
   LOCAL_SRC_FILES += ../../../../$(TARGET_LIBINIT_MSM8974_DEFINES_FILE)
 endif

@@ -1,0 +1,7 @@
+# Fairphone misc settings files
+allow vold fp_misc_settings_file:dir search;
+allow vold fp_misc_settings_file:file r_file_perms;
+
+# Fairphone experimental OpenGL ES 3.0 support: ro.opengles.version needs to be
+# initialized after decrypting userdata (that is not by init, but by vold).
+allow vold opengles_prop:property_service set;

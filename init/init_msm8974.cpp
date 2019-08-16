@@ -36,14 +36,15 @@
 #include <sys/types.h>
 
 #include <android-base/strings.h>
-#include <cutils/fs.h>
-#include <cutils/properties.h>
+#define LOG_TAG "init_msm8974"
+#include <cutils/log.h>
 
 #include "vendor_init.h"
 #include "property_service.h"
 #include "log.h"
 #include "util.h"
 
+#include "init_gles_version.h"
 #include "init_msm8974.h"
 
 using android::base::Trim;
@@ -88,21 +89,23 @@ static void init_alarm_boot_properties()
 
 static void init_gles_properties()
 {
-    static const char s_OpenGLESv21[] = "131072";
-    static const char s_OpenGLESv30[] = "196608";
-    static const char s_settings_file[] = "/data/misc/fairphone/experimental_gles3";
-
-    int experimental_gles3;
-    if (fs_read_atomic_int(s_settings_file, &experimental_gles3) != 0) {
-        INFO("experimental_gles3 property not set. Defaulting to 0.");
-        experimental_gles3 = 0;
-    } else {
-        INFO("Reading experimental_gles3 value of %i", experimental_gles3);
+    const std::string cryptoState = property_get("ro.crypto.state");
+    if (cryptoState == "encrypted" || cryptoState.empty()) {
+        /* The device is encrypted or rebooting for getting encrypted. In either
+         * case, we cannot read the misc file yet, but have to read it once the
+         * framework is fully started on the decrypted userdata. The related
+         * vold hook will take care of the call below. */
+        SLOGI("Device is encrypted or currently encrypting. Postponing reading "
+            "of experimental_gles3 until after framework restart (vold hook).");
+        return;
+    }
+    else if (cryptoState != "unencrypted") {
+        SLOGW("Unexpected value in ro.crypto.state: %s. Skipping reading of "
+            "experimental_gles3 during init vendor hook.", cryptoState.c_str());
+        return;
     }
 
-    property_set(
-        "ro.opengles.version",
-        experimental_gles3 ? s_OpenGLESv30 : s_OpenGLESv21);
+    init_gles_version();
 }
 
 void vendor_load_properties()
