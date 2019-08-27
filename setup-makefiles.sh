@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (C) 2016 The CyanogenMod Project
+# Copyright 2018-2019 Fairphone B.V.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -52,13 +53,6 @@ write_makefiles "$MY_DIR"/proprietary-files-qc.txt
 
 printf '%s\n' "endif" >> "$PRODUCTMK"
 printf '%s\n' "endif" >> "$ANDROIDMK"
-
-# Blobs for TWRP data decryption
-cat << EOF >> "$BOARDMK"
-ifeq (\$(WITH_TWRP),true)
-TARGET_RECOVERY_DEVICE_DIRS += vendor/$VENDOR/$DEVICE/proprietary
-endif
-EOF
 
 # We are done!
 write_footers

@@ -1,4 +1,4 @@
-# Copyright 2018 Fairphone B.V.
+# Copyright 2018-2019 Fairphone B.V.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -224,21 +224,6 @@ TARGET_VOLD_VENDOR_LIB := libvold_msm8974
 
 # Malloc
 MALLOC_SVELTE := true
-
-# TWRP
-TARGET_RECOVERY_DEVICE_DIRS += $(DEVICE_PATH)/twrp
-TARGET_RECOVERY_QCOM_RTC_FIX := true
-TARGET_USE_CUSTOM_LUN_FILE_PATH := "/sys/devices/msm_dwc3/f9200000.dwc3/gadget/lun%d/file"
-TW_INCLUDE_CRYPTO := false
-TW_MTP_DEVICE := "/dev/mtp_usb"
-TW_NO_LEGACY_PROPS := true
-TW_THEME := portrait_hdpi
-TW_CRYPTO_USE_SYSTEM_VOLD := true
-TW_NO_USB_STORAGE := false
-TW_NO_EXFAT := true
-TW_NO_EXFAT_FUSE := true
-TWRP_INCLUDE_LOGCAT := true
-TW_OEM_BUILD := true
 
 WITHOUT_CHECK_API := true
 TARGET_DISABLE_CMSDK := true
