@@ -110,6 +110,8 @@ TARGET_PROVIDES_LIBLIGHT := true
 
 # Control flag between KM versions
 TARGET_HW_KEYMASTER_V03 := true
+# Wait for qseecomd
+TARGET_KEYMASTER_WAIT_FOR_QSEE := true
 
 #Kernel
 BOARD_KERNEL_BASE        := 0x00000000
