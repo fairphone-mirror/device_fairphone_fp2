@@ -1,72 +1,22 @@
-#device specific changes
-
-# architecture
+# config.mk
+#
+# Product-specific compile-time definitions.
+#
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
 endif
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_ABI := armeabi-v7a
-TARGET_BOARD_PLATFORM := msm8974
-
-# linux kernel
-#
-# set TARGET_NO_KERNEL true if kernel is prebuilt
-#
-TARGET_NO_KERNEL := false
-TARGET_KERNEL_ARCH := $(TARGET_ARCH)
-BOARD_KERNEL_BASE := 0x00000000
-BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
-BOARD_RAMDISK_OFFSET := 0x02000000
-TARGET_KERNEL_SOURCE := kernel/msm8974
-TARGET_KERNEL_CONFIG := fairphone_defconfig
-BOARD_KERNEL_SEPARATED_DT := true
-BOARD_KERNEL_IMAGE_NAME := zImage
-TARGET_USERIMAGES_USE_EXT4 := true
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_MKBOOTIMG_ARGS:= --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
-
-ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
-        BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1 androidboot.selinux=permissive
-else
-        BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
-endif
-
-BOARD_KERNEL_SEPARATED_DT := true
-
-# SELinux
-#include device/qcom/sepolicy-legacy/sepolicy.mk
-BOARD_SEPOLICY_DIRS += \
-    device/fairphone/FP2/sepolicy
-
-# Filesystem
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x01000000
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := f2fs
-BOARD_CACHEIMAGE_PARTITION_SIZE := 671088640
-BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
-BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_PERSISTIMAGE_PARTITION_SIZE := 5242880
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x01000000
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
-BOARD_TOMBSTONESIMAGE_PARTITION_SIZE := 73400320
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 27358941675
-TARGET_USERIMAGES_USE_EXT4 := true
-
-TARGET_COPY_OUT_VENDOR := system/vendor
-PRODUCT_HARDWARE := fp2
-
-# Recent Changes Started
-
+TARGET_KERNEL_ARCH := arm
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := false
+
 TARGET_KERNEL_APPEND_DTB := false
+
 TARGET_USES_AOSP := false
 
 # Compile with msm kernel
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_HAS_QC_KERNEL_SOURCE := true
+
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
 TARGET_HAVE_HDMI_OUT := false
@@ -74,14 +24,24 @@ TARGET_USES_OVERLAY := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
-TARGET_NO_RADIOIMAGE := true
 TARGET_NO_RPC := true
+
+TARGET_CPU_ABI  := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_VARIANT := krait
 TARGET_CPU_SMP := true
 ARCH_ARM_HAVE_TLS_REGISTER := true
-TARGET_BOOTLOADER_BOARD_NAME := FP2
-#BOARD_KERNEL_OFFSET	 := 0x00080000
 
+TARGET_HARDWARE_3D := false
+TARGET_BOARD_PLATFORM := msm8974
+TARGET_BOOTLOADER_BOARD_NAME := FP2
+
+BOARD_KERNEL_BASE        := 0x00000000
+BOARD_KERNEL_PAGESIZE    := 2048
+BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
+BOARD_RAMDISK_OFFSET     := 0x02000000
+BOARD_KERNEL_OFFSET	 := 0x00080000
 # Enables Adreno RS driver
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 
@@ -98,8 +58,30 @@ MAX_EGL_CACHE_SIZE := 2048*1024
 # Use signed boot and recovery image
 TARGET_BOOTIMG_SIGNED := true
 
-# Add NON-HLOS files for ota upgrade
-ADD_RADIO_FILES ?= true
+TARGET_USERIMAGES_USE_EXT4 := true
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
+
+BOARD_MKBOOTIMG_ARGS:= --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+
+ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1 androidboot.selinux=permissive
+else
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1 androidboot.selinux=permissive
+endif
+BOARD_KERNEL_SEPARATED_DT := true
+
+BOARD_EGL_CFG := device/fairphone/FP2/egl.cfg
+
+BOARD_BOOTIMAGE_PARTITION_SIZE := 0x01000000
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x01000000
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 27358941675
+BOARD_CACHEIMAGE_PARTITION_SIZE := 671088640
+BOARD_PERSISTIMAGE_PARTITION_SIZE := 5242880
+BOARD_TOMBSTONESIMAGE_PARTITION_SIZE := 73400320
+BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
+
 
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := true
@@ -115,12 +97,8 @@ TARGET_USES_NEW_ION_API :=true
 
 TARGET_HW_DISK_ENCRYPTION := false
 
-# Workaround framework bluetooth dependency
-#BOARD_HAVE_BLUETOOTH := true
-#BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common
-#OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
-
-TARGET_LDPRELOAD := libNimsWrap.so
+TARGET_INIT_VENDOR_LIB := libinit_msm
+TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 
 USE_OPENGL_RENDERER := true
 
@@ -131,7 +109,60 @@ TARGET_HW_KEYMASTER_V03 := true
 BOARD_WIDEVINE_OEMCRYPTO_LEVEL := 3
 
 # Charger
-#BOARD_HAL_STATIC_LIBRARIES := libhealthd.FP2
+BOARD_HAL_STATIC_LIBRARIES := libhealthd.FP2
 
-# Recent Changes ended here
--include vendor/fairphone/FP2/BoardConfigVendor.mk
+# Lights
+TARGET_PROVIDES_LIBLIGHT := true
+
+# QCOM hardware
+BOARD_USES_QCOM_HARDWARE := true
+
+# Audio
+AUDIO_FEATURE_ENABLED_COMPRESS_VOIP := false
+AUDIO_FEATURE_ENABLED_EXTN_FORMATS := true
+AUDIO_FEATURE_ENABLED_EXTN_POST_PROC := true
+AUDIO_FEATURE_ENABLED_FLUENCE := true
+AUDIO_FEATURE_ENABLED_FM_POWER_OPT := true
+AUDIO_FEATURE_ENABLED_HFP := true
+AUDIO_FEATURE_ENABLED_HWDEP_CAL := true
+AUDIO_FEATURE_ENABLED_LOW_LATENCY_CAPTURE := true
+AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
+AUDIO_FEATURE_ENABLED_NEW_SAMPLE_RATE := true
+AUDIO_FEATURE_ENABLED_PROXY_DEVICE := true
+AUDIO_FEATURE_LOW_LATENCY_PRIMARY := true
+BOARD_USES_ALSA_AUDIO := true
+USE_CUSTOM_AUDIO_POLICY := 0
+
+
+# Camera
+TARGET_USES_MEDIA_EXTENSIONS := true
+USE_DEVICE_SPECIFIC_CAMERA := true
+
+# Graphics
+MAX_EGL_CACHE_KEY_SIZE := 12*1024
+MAX_EGL_CACHE_SIZE := 2048*1024
+OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
+TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x02000000U
+TARGET_USES_ION := true
+TARGET_USES_NEW_ION_API := true
+USE_OPENGL_RENDERER := true
+
+TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/FP2
+
+#Need to add this in Boardconfig.mk
+# HIDL
+DEVICE_MANIFEST_FILE := device/fairphone/FP2/manifest.xml
+
+#SELinux
+include device/qcom/sepolicy/sepolicy.mk
+BOARD_SEPOLICY_DIRS += \
+    $(DEVICE_PATH)/sepolicy
+
+# QCOM Power
+TARGET_HAS_LEGACY_POWER_STATS := true
+TARGET_HAS_NO_WLAN_STATS := true
+TARGET_USES_INTERACTION_BOOST := true
+
+
+# Vendor-specific definitions
+include vendor/fairphone/fp2/BoardConfigVendor.mk
