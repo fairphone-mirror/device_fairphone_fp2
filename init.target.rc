@@ -94,6 +94,15 @@ on boot
     chown system system /dev/cpuset/camera-daemon/tasks
     chmod 0664 /dev/cpuset/camera-daemon/tasks
 
+on zygote-start
+   mkdir /data/misc/wifi 0770 wifi wifi
+   mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
+   mkdir /data/vendor/wifi 0771 wifi wifi
+   mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+   mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+   mkdir /data/misc/dhcp 0770 dhcp dhcp
+   chown dhcp dhcp /data/misc/dhcp
+
 # Allow usb charging to be disabled persistently
 on property:persist.usb.chgdisabled=1
     write /sys/class/power_supply/battery/charging_enabled 0
@@ -211,6 +220,12 @@ service imsdatadaemon /system/bin/imsdatadaemon
     socket ims_datad stream 0660 system radio
     group system wifi radio inet net_raw log qcom_diag net_admin
     disabled
+
+service wcnss-service /system/vendor/bin/wcnss_service
+    class main
+    user system
+    group system wifi radio
+    oneshot
 
 on property:sys.ims.QMI_DAEMON_STATUS=1
     start imsdatadaemon

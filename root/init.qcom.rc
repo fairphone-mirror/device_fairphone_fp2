@@ -94,6 +94,13 @@ on post-fs-data
     mkdir /data/misc/sensors 0775 system system
     restorecon_recursive /data/misc/sensors
 
+    # Create the directories used by the Wireless subsystem
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/hostapd/ctrl 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa_supplicant 0770 wifi wifi
+
     # Create FM dir for patchdownloader
     mkdir /data/misc/fm 0770 system system
     chmod 0770 /data/misc/fm
@@ -168,6 +175,9 @@ on boot
     mkdir /dev/video
     symlink /dev/video32 /dev/video/venus_dec
     symlink /dev/video33 /dev/video/venus_enc
+
+    # Wifi firmware reload path
+    chown wifi wifi /sys/module/wlan/parameters/fwpath
 
 # Allow usb charging to be disabled persistently
 on property:persist.usb.chgdisabled=1
@@ -254,6 +264,15 @@ service imsdatadaemon /system/bin/imsdatadaemon
     socket ims_datad stream 0660 system radio
     group system wifi radio inet net_raw log oem_2950 net_admin
     disabled
+
+service wcnss-service /vendor/bin/wcnss_service
+    class main
+    user system
+    group system wifi oem_2950 diag radio
+    oneshot
+
+on property:vold.decrypt=trigger_restart_framework
+    start wcnss-service
 
 on property:sys.ims.QMI_DAEMON_STATUS=1
     start imsdatadaemon
