@@ -299,7 +299,6 @@ on zygote-start
     # We chown/chmod /persist again so because mount is run as root + defaults
     chown root system /persist
     chmod 0771 /persist
-
     chown system system /persist/WCNSS_qcom_wlan_nv.bin
 
     # Create directory for hostapd
@@ -307,7 +306,6 @@ on zygote-start
 
     # Trigger WLAN driver load
     write /sys/kernel/boot_wlan/boot_wlan 1
-
 
     #create port-bridge log dir
     mkdir /data/misc/port_bridge 0770 radio radio
@@ -443,6 +441,10 @@ on boot
     chmod 2770 /dev/socket/qmux_radio
     mkdir /dev/socket/qmux_audio 0770 media audio
     chmod 2770 /dev/socket/qmux_audio
+    mkdir /dev/socket/qmux_bluetooth 0770 bluetooth bluetooth
+    chmod 2770 /dev/socket/qmux_bluetooth
+    mkdir /dev/socket/qmux_gps 0770 gps gps
+    chmod 2770 /dev/socket/qmux_gps
 
     # Create NETMGR daemon socket area
     mkdir /dev/socket/netmgr 0750 radio radio
@@ -464,6 +466,13 @@ on boot
     write /dev/cpuset/application/performance/cpus 0-7
     write /dev/cpuset/application/background/cpus 0-7
     write /dev/cpuset/application/cpus 0-7
+
+    # Bluetooth
+    chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
+    chown bluetooth net_bt /sys/class/rfkill/rfkill0/state
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+    chown bluetooth net_bt /sys/class/rfkill/rfkill0/device/extldo
+    chmod 0660 /sys/class/rfkill/rfkill0/device/extldo
 
     # Wifi firmware reload path
     chown wifi wifi /sys/module/wlan/parameters/fwpath
@@ -727,7 +736,7 @@ on property:vendor.ims.DATA_DAEMON_STATUS=1
 service vendor.qmuxd /vendor/bin/qmuxd
    class main
    user root
-   group radio audio bluetooth gps nfc qcom_diag
+   group radio audio bluetooth gps nfc oem_2950 
 
 service vendor.cnd /vendor/bin/cnd
    class main
@@ -874,4 +883,3 @@ on property:wlan.driver.status=ok
 on property:sys.retaildemo.enabled=1
     setprop persist.vendor.charge.stop.level 35
     setprop persist.vendor.charge.start.level 30
-

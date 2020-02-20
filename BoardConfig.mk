@@ -161,6 +161,11 @@ WIFI_DRIVER_FW_PATH_AP           := "ap"
 WIFI_DRIVER_FW_PATH_STA          := "sta"
 WPA_SUPPLICANT_VERSION           := VER_0_8_X
 
+# Workaround framework bluetooth dependency
+BOARD_HAVE_BLUETOOTH_QCOM := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common
+OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
+
 TARGET_RELEASETOOLS_EXTENSIONS := device/fairphone/FP2
 
 #Need to add this in Boardconfig.mk
