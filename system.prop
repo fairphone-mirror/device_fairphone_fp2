@@ -18,6 +18,8 @@ DEVICE_PROVISIONED=1
 # Start in global mode
 ro.telephony.default_network=9
 
+#Graphics
+debug.hwui.use_buffer_age=false
 debug.sf.hw=1
 debug.egl.hw=1
 debug.composition.type=c2d
