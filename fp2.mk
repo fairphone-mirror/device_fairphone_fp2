@@ -56,10 +56,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
 	android.hardware.camera.provider@2.4-impl
 
-# Sensors
-PRODUCT_PACKAGES += \
-	android.hardware.sensors@1.0-impl
-
 # DRM
 PRODUCT_PACKAGES += \
 	android.hardware.drm@1.0-impl \
