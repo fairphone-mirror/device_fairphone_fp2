@@ -237,15 +237,16 @@ service qcamerasvr /vendor/bin/mm-qcamera-daemon
 on property:sys.boot_completed=1
     start qrngp
 
-service rmt_storage /vendor/bin/rmt_storage
-    class core
-    user root
-    group system wakelock
+# These are commented out for initial bootup in Userbuild and will be uncommented.
+#service rmt_storage /vendor/bin/rmt_storage
+#    class core
+#    user root
+#    group system wakelock
 
-service rfs_access /vendor/bin/rfs_access
-    class core
-    user system
-    group system net_raw
+#service rfs_access /vendor/bin/rfs_access
+#    class core
+#    user system
+#    group system net_raw
 
 # QMUX must be in multiple groups to support external process connections
 service qmuxd /vendor/bin/qmuxd

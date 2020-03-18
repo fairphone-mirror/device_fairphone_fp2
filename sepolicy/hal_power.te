@@ -1,21 +1,22 @@
-type hal_power, domain, coredomain;
+# These are commented out for initial bootup in Userbuild and will be uncommented.
+#type hal_power, domain, coredomain;
 
-init_daemon_domain(hal_power)
+#init_daemon_domain(hal_power)
 
-typeattribute hal_power_default data_between_core_and_vendor_violators;
+#typeattribute hal_power_default data_between_core_and_vendor_violators;
 
-domain_auto_trans(init, hal_power_default_exec, hal_power)
+#domain_auto_trans(init, hal_power_default_exec, hal_power)
 
 allow hal_power perfd:unix_stream_socket connectto;
-allow hal_power perfd_data_file:dir search;
-allow hal_power perfd_data_file:sock_file write;
+#allow hal_power perfd_data_file:dir search;
+#allow hal_power perfd_data_file:sock_file write;
 
-allow hal_power sysfs_soc:dir search;
-allow hal_power sysfs_soc:file { open read };
+#allow hal_power sysfs_soc:dir search;
+#allow hal_power sysfs_soc:file { open read };
 
 # debugfs entries are only needed in user-debug or eng builds
-allow hal_power debugfs_rpm:file r_file_perms;
+#allow hal_power debugfs_rpm:file r_file_perms;
 
-allow hal_power debugfs_wlan:dir r_dir_perms;
-allow hal_power debugfs_wlan:file r_file_perms;
+#allow hal_power debugfs_wlan:dir r_dir_perms;
+#allow hal_power debugfs_wlan:file r_file_perms;
 

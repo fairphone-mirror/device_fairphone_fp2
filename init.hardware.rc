@@ -671,11 +671,12 @@ service vendor.irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     user root
     oneshot
 
-service vendor.rmt_storage /vendor/bin/rmt_storage
-    class core
-    user root
-    ioprio rt 0
-    shutdown critical
+# These are commented out for initial bootup in Userbuild and will be uncommented.
+#service vendor.rmt_storage /vendor/bin/rmt_storage
+#    class core
+#    user root
+#    ioprio rt 0
+#    shutdown critical
 
 service vendor.tftp_server /vendor/bin/tftp_server
    class core

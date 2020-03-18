@@ -1,1 +1,2 @@
-vendor.lineage.power::ILineagePower                                     u:object_r:hal_power_hwservice:s0
+# These are commented out for initial bootup in Userbuild and will be uncommented.
+#vendor.lineage.power::ILineagePower                                     u:object_r:hal_power_hwservice:s0
