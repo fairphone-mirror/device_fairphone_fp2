@@ -136,7 +136,7 @@ on init
     mkdir /dev/socket/pdx/system/vr 0775 system system
     mkdir /dev/socket/pdx/system/vr/display 0775 system system
     mkdir /dev/socket/pdx/system/vr/pose 0775 system system
-    mkdir /dev/socket/pdx/system/vr/sensors 0775 system system
+    mkdir /dev/socket/pdx/system/vr/sensors 0775 system root
 
     # Disable retention
     write /sys/module/lpm_levels/system/pwr/cpu0/ret/idle_enabled N
@@ -348,25 +348,25 @@ on zygote-start
 
     # Setup sensors-related directories and permissions
     mkdir /persist/sensors 0775
-    chown root system /persist/sensors
+    chown system root /persist/sensors
     write /persist/sensors/sensors_settings 1
-    chown root system /persist/sensors/sensors_settings
-    chmod 664 /persist/sensors/sensors_settings
-    chown root system /persist/sensors/sns.reg
-    chmod 664 /persist/sensors/sns.reg
+    chown system root /persist/sensors/sensors_settings
+    chmod 0775 /persist/sensors/sensors_settings
+    chown system root /persist/sensors/sns.reg
+    chmod 0775 /persist/sensors/sns.reg
 
-    mkdir /data/vendor/sensors 0770
-    chown system system /data/vendor/sensors
+    mkdir /data/vendor/sensors 0775
+    chown system root /data/vendor/sensors
 
     # These files might have been created by root from a prior build - make sure
     # they are accessible to the sensors daemon
-    chown system system /data/vendor/sensors/cal.bin
-    chown system system /data/vendor/sensors/cal.txt
+    chown system root /data/vendor/sensors/cal.bin
+    chown system root /data/vendor/sensors/cal.txt
 
     # /dev/sensors only supports an ioctl to get the current SLPI timestamp;
     # allow the sensors daemon to perform this as non-root
-    chown root system /dev/sensors
-    chmod 660 /dev/sensors
+    chown system root /dev/sensors
+    chmod 0775 /dev/sensors
 
     # Mark the copy complete flag to not completed
     write /data/vendor/radio/copy_complete 0
@@ -652,14 +652,6 @@ on property:persist.sys.ssr.enable_ramdumps=1
 
 on property:persist.sys.ssr.enable_ramdumps=0
     write /sys/module/subsystem_restart/parameters/enable_ramdumps 0
-
-service vendor.sensors /vendor/bin/sensors.qcom
-    class core
-    user system
-    group system
-    # Grants the ability for this daemon to bind IPC router ports so it can
-    # register QMI services
-    capabilities NET_BIND_SERVICE
 
 service vendor.adsprpcd /vendor/bin/adsprpcd
    class main
