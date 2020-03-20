@@ -349,20 +349,6 @@ service imscmservice /system/bin/imscmservice
 #    group radio cache inet misc audio log readproc wakelock oem_2950
 #    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
 
-service hciattach /vendor/bin/init.qcom.bt.sh
-    class late_start
-    user bluetooth
-    group bluetooth net_bt_admin oem_2950 diag radio
-    seclabel u:r:bluetooth_loader:s0
-    disabled
-    oneshot
-
-on property:vendor.bluetooth.hciattach=true
-    start hciattach
-
-on property:vendor.bluetooth.hciattach=false
-    setprop vendor.bluetooth.status off
-
 on property:sys.ims.DATA_DAEMON_STATUS=1
    start ims_rtp_daemon
    start imscmservice
