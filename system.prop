@@ -159,3 +159,9 @@ persist.sys.isUsbOtgEnabled=true
 
 #enable tintless rolloff for camera
 persist.camera.tintless=enable
+
+#Network
+persist.cne.feature=1
+persist.data.netmgrd.qos.enable=true
+ro.data.large_tcp_window_size=true
+ro.use_data_netmgrd=true
