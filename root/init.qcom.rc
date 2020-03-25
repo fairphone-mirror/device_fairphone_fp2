@@ -229,16 +229,15 @@ service qcamerasvr /vendor/bin/mm-qcamera-daemon
 on property:sys.boot_completed=1
     start qrngp
 
-# These are commented out for initial bootup in Userbuild and will be uncommented.
-#service rmt_storage /vendor/bin/rmt_storage
-#    class core
-#    user root
-#    group system wakelock
+service rmt_storage /vendor/bin/rmt_storage
+    class core
+    user root
+    group system wakelock
 
-#service rfs_access /vendor/bin/rfs_access
-#    class core
-#    user system
-#    group system net_raw
+service rfs_access /vendor/bin/rfs_access
+    class core
+    user system
+    group system net_raw
 
 # QMUX must be in multiple groups to support external process connections
 service qmuxd /vendor/bin/qmuxd
@@ -342,12 +341,11 @@ service imscmservice /system/bin/imscmservice
    group radio net_raw diag oem_2950 log
    disabled
 
-# These are commented out for Wi-Fi bringup in Userbuild and will be uncommented.
-#service ril-daemon1 /vendor/bin/hw/rild -c 2
-#    class main
-#    user radio
-#    group radio cache inet misc audio log readproc wakelock oem_2950
-#    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+service ril-daemon1 /vendor/bin/hw/rild -c 2
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock oem_2950
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
 
 on property:sys.ims.DATA_DAEMON_STATUS=1
    start ims_rtp_daemon
