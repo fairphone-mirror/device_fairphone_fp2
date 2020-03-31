@@ -234,22 +234,6 @@ service rmt_storage /vendor/bin/rmt_storage
     user root
     group system wakelock
 
-service rfs_access /vendor/bin/rfs_access
-    class core
-    user system
-    group system net_raw
-
-# QMUX must be in multiple groups to support external process connections
-service qmuxd /vendor/bin/qmuxd
-    class main
-    user radio
-    group radio audio bluetooth gps diag oem_2950
-
-service netmgrd /vendor/bin/netmgrd
-    class main
-    user root
-    group root wifi wakelock radio inet oem_2950
-
 # QCOM sensor
 service sensors /vendor/bin/sensors.qcom
     class late_start
@@ -343,9 +327,8 @@ service imscmservice /system/bin/imscmservice
 
 service ril-daemon1 /vendor/bin/hw/rild -c 2
     class main
-    user radio
-    group radio cache inet misc audio log readproc wakelock oem_2950
-    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+    user root
+    group radio cache inet misc audio log readproc wakelock oem_2950 sdcard_rw diag qcom_diag system
 
 on property:sys.ims.DATA_DAEMON_STATUS=1
    start ims_rtp_daemon
@@ -384,4 +367,10 @@ service fm_dl /vendor/bin/init.qcom.fm.sh
     user root
     group system
     disabled
+    oneshot
+
+service qcom-usb-sh /init.qcom.usb.sh
+    class main
+    user root
+    seclabel u:r:qti_init_shell:s0
     oneshot
