@@ -325,11 +325,6 @@ service imscmservice /system/bin/imscmservice
    group radio net_raw diag oem_2950 log
    disabled
 
-service ril-daemon1 /vendor/bin/hw/rild -c 2
-    class main
-    user root
-    group radio cache inet misc audio log readproc wakelock oem_2950 sdcard_rw diag qcom_diag system
-
 on property:sys.ims.DATA_DAEMON_STATUS=1
    start ims_rtp_daemon
    start imscmservice
