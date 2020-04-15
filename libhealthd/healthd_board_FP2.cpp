@@ -42,6 +42,9 @@
 #define LOGW(x...) do { KLOG_WARNING("charger", x); } while (0)
 #define LOGV(x...) do { KLOG_DEBUG("charger", x); } while (0)
 
+#define INIT_TRUE 1
+#define INIT_FALSE 0
+
 enum {
   RED_LED = 0x01 << 0,
   GREEN_LED = 0x01 << 1,
@@ -126,7 +129,7 @@ static int set_battery_soc_leds(int soc)
 
 static int is_usb_charger_valid()
 {
-  const char *usb_charger_path = "/sys/kernel/debug/msm_otg/chg_type";
+  const char *usb_charger_path = "/sys/class/power_supply/usb/type";
   char buf[32] = {'\0'};
   int fd = 0;
   int open_count = 3;
@@ -242,7 +245,7 @@ void healthd_board_mode_charger_set_backlight(bool value)
   close(fd);
 }
 
-void healthd_board_mode_charger_init()
+int healthd_board_mode_charger_init()
 {
   int ret;
   char buff[8] = "\0";
@@ -256,14 +259,16 @@ void healthd_board_mode_charger_init()
   /* check the charging is enabled or not */
   fd = open(CHARGING_ENABLED_PATH, O_RDONLY);
   if (fd < 0)
-  return;
+	//let return true only because if we send fail it wll reboot. 
+    return INIT_TRUE;
   ret = read(fd, buff, sizeof(buff));
   close(fd);
   if (ret > 0 && sscanf(buff, "%d\n", &charging_enabled)) {
     /* if charging is disabled, reboot and exit power off charging */
     if (charging_enabled)
-    return;
+        return INIT_TRUE;
     LOGW("android charging is disabled, exit!\n");
-    android_reboot(ANDROID_RB_RESTART, 0, 0);
+    return INIT_FALSE;
   }
+  return INIT_TRUE;
 }
