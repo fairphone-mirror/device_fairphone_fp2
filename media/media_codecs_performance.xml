@@ -65,16 +65,16 @@
             <Limit name="measured-frame-rate-1920x1088" range="46-46" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.h263" type="video/3gpp" update="true">
-            <Limit name="measured-frame-rate-176x144" range="571-574" />
-            <Limit name="measured-frame-rate-352x288" range="575-577" />
+            <Limit name="measured-frame-rate-176x144" range="225-574" />
+            <Limit name="measured-frame-rate-352x288" range="220-577" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.mpeg4" type="video/mp4v-es" update="true">
-            <Limit name="measured-frame-rate-176x144" range="523-526" />
+            <Limit name="measured-frame-rate-176x144" range="214-526" />
             <Limit name="measured-frame-rate-480x360" range="572-578" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.vp8" type="video/x-vnd.on2.vp8" update="true">
-            <Limit name="measured-frame-rate-320x180" range="315-317" />
-            <Limit name="measured-frame-rate-640x360" range="318-319" />
+            <Limit name="measured-frame-rate-320x180" range="141-317" />
+            <Limit name="measured-frame-rate-640x360" range="130-319" />
             <Limit name="measured-frame-rate-1280x720" range="186-190" />
             <Limit name="measured-frame-rate-1920x1080" range="209-210" />
         </MediaCodec>
