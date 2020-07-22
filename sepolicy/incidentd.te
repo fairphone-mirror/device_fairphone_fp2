@@ -1,0 +1,4 @@
+
+# Allow incidentd to query the capacity of the inserted FP2-BAT* module.
+allow incidentd sysfs_battery_supply:dir search;
+allow incidentd sysfs_battery_supply:file r_file_perms;
