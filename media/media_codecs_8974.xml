@@ -2,6 +2,7 @@
 <!-- Copyright (C) 2012-2013 The Android Open Source Project
      Copyright (C) 2014 The Linux Foundation. All rights reserved.
      Not a contribution.
+     Copyright 2018-2020 Fairphone B.V.
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -249,5 +250,5 @@
             <Limit name="concurrent-instances" max="2" />
         </MediaCodec> -->
     </Decoders>
-    <Include href="media_codecs_google_video.xml" />
+    <Include href="media_codecs_google_video_8974.xml" />
 </MediaCodecs>
