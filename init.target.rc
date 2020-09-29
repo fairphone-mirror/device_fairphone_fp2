@@ -47,7 +47,7 @@ on post-fs
     #export LD_PRELOAD libNimsWrap.so
 
 on fs
-    mount_all fstab.qcom
+    mount_all /vendor/etc/fstab.qcom
 
     # Keeping following partitions outside fstab file. As user may not have
     # these partition flashed on the device. Failure to mount any partition in fstab file
