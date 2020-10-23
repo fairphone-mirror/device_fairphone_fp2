@@ -88,6 +88,9 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 27358941675
 TARGET_BOOTIMG_SIGNED := true
 TARGET_USERIMAGES_USE_EXT4 := true
 
+# Filesystem
+TARGET_FS_CONFIG_GEN := device/fairphone/FP2/configs/config.fs
+
 # Graphics
 # Enables Adreno RS driver
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
@@ -131,6 +134,9 @@ endif
 BOARD_KERNEL_SEPARATED_DT := true
 
 BOARD_MKBOOTIMG_ARGS:= --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+
+# Malloc
+MALLOC_SVELTE := true
 
 # QCOM hardware
 BOARD_USES_QCOM_HARDWARE := true
