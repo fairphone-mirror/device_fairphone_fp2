@@ -60,9 +60,6 @@ USE_CAMERA_STUB := false
 # Charger
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.FP2
 
-#Display
-NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
-
 # Dexpreopt
 ifeq ($(HOST_OS),linux)
   ifneq ($(TARGET_BUILD_VARIANT),eng)
