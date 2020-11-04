@@ -12,7 +12,6 @@
 /dev/block/platform/msm_sdcc.1/by-name/persist        /persist           ext4    noatime,nosuid,nodev,barrier=1,data=ordered,nodelalloc,nomblk_io_submit,errors=panic  wait,check
 /dev/block/platform/msm_sdcc.1/by-name/recovery       /recovery          emmc    defaults                                                                              defaults
 /dev/block/platform/msm_sdcc.1/by-name/pad            /misc              emmc    defaults                                                                              defaults
-/dev/block/bootdevice/by-name/pad                     /frp               emmc    defaults                                                                              defaults
 
 /devices/msm_sdcc.2/mmc_host*                         /storage/sdcard1   vfat    nosuid,nodev                                                                          wait,voldmanaged=sdcard1:auto,encryptable=footer
 /devices/platform/xhci-hcd/usb*                       /storage/usbotg    vfat    nosuid,nodev                                                                          wait,voldmanaged=usbotg:auto
