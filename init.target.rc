@@ -32,10 +32,14 @@ on early-init
     symlink /data/tombstones /tombstones
 
 on init
+    wait /dev/block/platform/${ro.boot.bootdevice}
+    symlink /dev/block/platform/${ro.boot.bootdevice} /dev/block/bootdevice
+
     # Set the property to indicate type of virtual display to 0
     # 0 indicates that virtual display is not a Wifi display and that the
     # session is not exercised through RemoteDisplay in the android framework
     setprop persist.sys.wfd.virtual 0
+
 on post-fs
     #export LD_PRELOAD libNimsWrap.so
 
