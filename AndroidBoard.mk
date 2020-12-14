@@ -16,6 +16,9 @@ endif
 TARGET_KERNEL_SOURCE := kernel/msm8974
 BOARD_KERNEL_IMAGE_NAME := zImage
 
+# Include Kernel Config file
+include device/fairphone/FP2/BoardConfigKernel.mk
+
 include kernel/msm8974/AndroidKernel.mk
 
 $(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) | $(ACP)
