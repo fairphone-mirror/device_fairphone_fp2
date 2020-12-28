@@ -2,8 +2,135 @@
 # system.prop for msm8974
 #
 
-rild.libpath=/vendor/lib/libril-wrapper.so
-rild.libargs=-d /dev/smd0
+#Audio
+# Buffer size in kbytes for compress offload playback
+audio.offload.buffer.size.kb=32
+# disable dsp gapless mode by default
+audio.offload.gapless.enabled=false
+# Enable offload audio video playback by default
+av.offload.enable=true
+dev.pm.dyn_samplingrate=1
+persist.audio.fluence.speaker=true
+persist.audio.fluence.voicecall=true
+persist.audio.fluence.voicerec=false
+persist.speaker.prot.enable=false
+qcom.hw.aac.encoder=true
+# fluencetype can be "fluence" or "fluencepro" or "none"
+ro.qc.sdk.audio.fluencetype=none
+ro.qc.sdk.audio.ssr=false
+tunnel.audio.encode = false
+
+#Bluetooth
+# System prop to turn on hfp client
+bluetooth.hfp.client=1
+# System props for bluetooth LE Always on feature
+ro.bluetooth.alwaysbleon=true
+ro.bluetooth.dun=false
+ro.bluetooth.hfp.ver=1.7
+ro.bluetooth.sap=false
+ro.qualcomm.bt.hci_transport=smd
+vendor.qcom.bluetooth.soc=pronto
+
+# System property for cabl
+ro.qualcomm.cabl=1
+
+#Camera
+# enable tintless rolloff for camera
+persist.camera.tintless=enable
+ro.qc.sdk.camera.facialproc=false
+ro.qc.sdk.gestures.camera=false
+ro.qc.sdk.sensors.gestures=true
+
+#Display
+persist.demo.hdmirotationlock=false
+ro.hdmi.enable=false
+
+#Graphics
+debug.composition.type=c2d
+debug.egl.hw=1
+debug.hwui.use_buffer_age=false
+debug.mdpcomp.4k2kSplit=1
+debug.mdpcomp.idletime=9000
+debug.mdpcomp.logs=0
+debug.sf.hw=1
+persist.hwc.mdpcomp.enable=true
+
+# Graphics: OpenGL ES
+# 131072 is decimal for 0x20001 to report version 2.0
+# 196608 is decimal for 0x30000 to report version 3.0
+# 196609 is decimal for 0x30001 to report version 3.1
+# This is handled via vendor_load_properties override in init_msm8974.cpp
+# ro.opengles.version=131072
+
+#hwui properties
+debug.hwui.renderer=skiagl
+ro.hwui.drop_shadow_cache_size=6
+ro.hwui.gradient_cache_size=1
+ro.hwui.layer_cache_size=48
+ro.hwui.path_cache_size=32
+ro.hwui.r_buffer_cache_size=8
+ro.hwui.text_large_cache_height=1024
+ro.hwui.text_large_cache_width=2048
+ro.hwui.text_small_cache_height=1024
+ro.hwui.text_small_cache_width=1024
+ro.hwui.texture_cache_flushrate=0.4
+ro.hwui.texture_cache_size=72
+
+# UI rendering: Workarounds for broken EGLImage support in Adreno 330
+hwui.private_hal_readback=1
+skia.force_gl_texture=1
+
+#Media
+media.aac_51_output_enabled=true
+media.stagefright.enable-aac=true
+media.stagefright.enable-fma2dp=true
+media.stagefright.enable-http=true
+media.stagefright.enable-player=true
+media.stagefright.enable-qcp=true
+media.stagefright.enable-scan=true
+# Default to AwesomePlayer
+media.stagefright.use-awesome=true
+# 37491 is decimal sum of supported codecs in AAL
+# codecs: AVI AC3 ASF AAC QCP DTS 3G2 MP2TS
+mm.enable.qcom_parser=37491
+mm.enable.smoothstreaming=true
+mmp.enable.3g2=true
+# VIDC: debug_levels
+# 1:ERROR 2:HIGH 4:LOW 0:NOLOGS 7:AllLOGS
+vidc.debug.level=1
+
+# system prop for NFC DT
+ro.nfc.port=I2C
+
+#Network
+# system props for the cne module
+persist.cne.feature=1
+persist.data.netmgrd.qos.enable=true
+ro.data.large_tcp_window_size=true
+ro.use_data_netmgrd=true
+# System prop to turn on CdmaLTEPhone always
+telephony.lteOnCdmaDevice=0
+# enable voice path for PCM VoIP by default
+use.voice.path.for.pcm.voip=false
+
+#OEM unlocking
+ro.boot.flash.locked=0
+
+#enable OTG support
+persist.sys.isUsbOtgEnabled=true
+
+#Others
+# property to enable user to access Google WFD settings.
+persist.debug.wfd.enable=1
+# property to choose between virtual/external wfd display
+persist.sys.wfd.virtual=0
+
+#Radio
+DEVICE_PROVISIONED=1
+# disable flex mapping
+persist.radio.flexmap_type=none
+#enable dsds
+persist.radio.multisim.config=dsds
 persist.rild.nitz_plmn=
 persist.rild.nitz_long_ons_0=
 persist.rild.nitz_long_ons_1=
@@ -13,163 +140,15 @@ persist.rild.nitz_short_ons_0=
 persist.rild.nitz_short_ons_1=
 persist.rild.nitz_short_ons_2=
 persist.rild.nitz_short_ons_3=
+rild.libpath=/vendor/lib/libril-wrapper.so
+rild.libargs=-d /dev/smd0
 # ril.subscription.types=NV,RUIM
-DEVICE_PROVISIONED=1
 # Start in global mode
 ro.telephony.default_network=9
 
-#Graphics
-debug.hwui.use_buffer_age=false
-debug.sf.hw=1
-debug.egl.hw=1
-debug.composition.type=c2d
-persist.hwc.mdpcomp.enable=true
-debug.mdpcomp.idletime=9000
-debug.mdpcomp.4k2kSplit=1
-debug.mdpcomp.logs=0
-dev.pm.dyn_samplingrate=1
-persist.demo.hdmirotationlock=false
-
-ro.hdmi.enable=false
-persist.speaker.prot.enable=false
-qcom.hw.aac.encoder=true
-#
-# system props for the cne module
-#
-persist.cne.feature=1
-
-#system props for the MM modules
-
-media.stagefright.enable-player=true
-media.stagefright.enable-http=true
-media.stagefright.enable-aac=true
-media.stagefright.enable-qcp=true
-media.stagefright.enable-fma2dp=true
-media.stagefright.enable-scan=true
-mmp.enable.3g2=true
-mm.enable.smoothstreaming=true
-media.aac_51_output_enabled=true
-#37491 is decimal sum of supported codecs in AAL
-#codecs: AVI AC3 ASF AAC QCP DTS 3G2 MP2TS
-mm.enable.qcom_parser=37491
-
-# Default to AwesomePlayer
-media.stagefright.use-awesome=true
-
-# VIDC: debug_levels
-# 1:ERROR 2:HIGH 4:LOW 0:NOLOGS 7:AllLOGS
-vidc.debug.level=1
-#
-# system props for the data modules
-#
-ro.use_data_netmgrd=true
-persist.data.netmgrd.qos.enable=true
-ro.data.large_tcp_window_size=true
+#Sdcard
+# Simulate sdcard on /data/media
+persist.fuse_sdcard=true
 
 #system props for time-services
 persist.timed.enable=true
-
-# System property for cabl
-ro.qualcomm.cabl=1
-
-#
-# System props for telephony
-# System prop to turn on CdmaLTEPhone always
-telephony.lteOnCdmaDevice=0
-
-#
-# System props for bluetooth
-# System prop to turn on hfp client
-bluetooth.hfp.client=1
-vendor.qcom.bluetooth.soc=pronto
-ro.bluetooth.hfp.ver=1.7
-ro.qualcomm.bt.hci_transport=smd
-ro.bluetooth.dun=false
-ro.bluetooth.sap=false
-
-#
-# System props for bluetooth LE Always on feature
-#
-ro.bluetooth.alwaysbleon=true
-
-#Simulate sdcard on /data/media
-#
-persist.fuse_sdcard=true
-
-#
-#snapdragon value add features
-#
-ro.qc.sdk.audio.ssr=false
-##fluencetype can be "fluence" or "fluencepro" or "none"
-ro.qc.sdk.audio.fluencetype=none
-persist.audio.fluence.voicecall=true
-persist.audio.fluence.voicerec=false
-persist.audio.fluence.speaker=true
-
-ro.qc.sdk.sensors.gestures=true
-ro.qc.sdk.gestures.camera=false
-ro.qc.sdk.camera.facialproc=false
-# system prop for NFC DT
-ro.nfc.port=I2C
-#property to enable user to access Google WFD settings.
-persist.debug.wfd.enable=1
-#property to choose between virtual/external wfd display
-persist.sys.wfd.virtual=0
-tunnel.audio.encode = false
-
-#Buffer size in kbytes for compress offload playback
-audio.offload.buffer.size.kb=32
-
-#Enable offload audio video playback by default
-av.offload.enable=true
-
-# Graphics: OpenGL ES
-# 131072 is decimal for 0x20001 to report version 2.0
-# 196608 is decimal for 0x30000 to report version 3.0
-# 196609 is decimal for 0x30001 to report version 3.1
-# This is handled via vendor_load_properties override in init_msm8974.cpp
-# ro.opengles.version=131072
-
-#enable voice path for PCM VoIP by default
-use.voice.path.for.pcm.voip=false
-
-#hwui properties
-ro.hwui.texture_cache_size=72
-ro.hwui.layer_cache_size=48
-ro.hwui.r_buffer_cache_size=8
-ro.hwui.path_cache_size=32
-ro.hwui.gradient_cache_size=1
-ro.hwui.drop_shadow_cache_size=6
-ro.hwui.texture_cache_flushrate=0.4
-ro.hwui.text_small_cache_width=1024
-ro.hwui.text_small_cache_height=1024
-ro.hwui.text_large_cache_width=2048
-ro.hwui.text_large_cache_height=1024
-debug.hwui.renderer=skiagl
-
-# UI rendering: Workarounds for broken EGLImage support in Adreno 330
-hwui.private_hal_readback=1
-skia.force_gl_texture=1
-
-#disable dsp gapless mode by default
-audio.offload.gapless.enabled=false
-
-#enable dsds
-persist.radio.multisim.config=dsds
-
-# disable flex mapping
-persist.radio.flexmap_type=none
-
-#enable OTG support
-persist.sys.isUsbOtgEnabled=true
-
-#enable tintless rolloff for camera
-persist.camera.tintless=enable
-
-#Network
-persist.cne.feature=1
-persist.data.netmgrd.qos.enable=true
-ro.data.large_tcp_window_size=true
-ro.use_data_netmgrd=true
-
-ro.boot.flash.locked=0
