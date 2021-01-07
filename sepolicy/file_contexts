@@ -21,3 +21,17 @@
 
 # Superuser's control sockets
 /dev/socket/su-daemon(/.*)?                                 u:object_r:superuser_device:s0
+
+# Power
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.2-service-qti      u:object_r:hal_power_default_exec:s0
+
+# WiFi
+/(vendor|system/vendor)/bin/hw/android\.hardware\.wifi@1\.0-service\.legacy   u:object_r:hal_wifi_default_exec:s0
+
+# Light
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.FP2     u:object_r:hal_light_default_exec:s0
+
+# USB
+/(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.0-service\.basic     u:object_r:hal_usb_default_exec:s0
+
+/bt_firmware(/.*)?       u:object_r:bt_firmware_file:s0
