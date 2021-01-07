@@ -262,18 +262,18 @@ service rfs_access /vendor/bin/rfs_access
 service qmuxd /vendor/bin/qmuxd
     class main
     user radio
-    group radio audio bluetooth gps diag oem_2950
+    group radio audio bluetooth gps diag oem_2950 system
 
 service netmgrd /vendor/bin/netmgrd
     class main
     user root
-    group root wifi wakelock radio inet oem_2950
+    group root wifi wakelock radio inet diag system
 
 # QCOM sensor
 service sensors /vendor/bin/sensors.qcom
     class late_start
     user root
-    group root
+    group root system diag shell
 
 service irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     class main
@@ -314,9 +314,8 @@ service thermal-engine /vendor/bin/thermal-engine
 
 service time_daemon /vendor/bin/time_daemon
    class late_start
-   user system
-   group net_raw
-   capabilities SYS_TIME
+   user root
+   group root
 
 service adsprpcd /vendor/bin/adsprpcd
    class main
@@ -337,9 +336,9 @@ service imsdatadaemon /system/bin/imsdatadaemon
     disabled
 
 service wcnss-service /vendor/bin/wcnss_service
-    class main
+    class hal
     user system
-    group system wifi oem_2950 diag radio
+    group system wifi radio
     oneshot
 
 on property:sys.ims.QMI_DAEMON_STATUS=1
@@ -361,7 +360,7 @@ service imscmservice /system/bin/imscmservice
 service ril-daemon1 /vendor/bin/hw/rild -c 2
     class main
     user radio
-    group radio cache inet misc audio log readproc wakelock oem_2950
+    group radio cache inet misc audio log readproc wakelock diag system root
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
 
 on property:vold.decrypt=trigger_restart_framework
