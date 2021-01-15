@@ -1,0 +1,2 @@
+persist.runtime.shutdown_planned    u:object_r:shutdown_reason_prop:s0
+runtime.last_shutdown_was_clean     u:object_r:shutdown_reason_prop:s0
