@@ -1,2 +1,0 @@
-# Allow toggling between software/hardware decoders from the shell
-set_prop(shell, fp_misc_settings_prop)
