@@ -106,6 +106,9 @@ USE_OPENGL_RENDERER := true
 # HIDL
 DEVICE_MANIFEST_FILE := device/fairphone/FP2/manifest.xml
 
+# FM
+BOARD_HAVE_QCOM_FM := true
+
 #Init and updater
 TARGET_INIT_VENDOR_LIB := libinit_msm8974
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
