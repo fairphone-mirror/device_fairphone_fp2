@@ -5,6 +5,7 @@ LOCAL_SRC_FILES := healthd_board_FP2.cpp
 LOCAL_MODULE := libhealthd.FP2
 LOCAL_CFLAGS := -Werror
 LOCAL_C_INCLUDES := \
+	frameworks/native/services/batteryservice/include \
 	system/core/healthd/include \
 	system/core/base/include \
 	bootable/recovery
