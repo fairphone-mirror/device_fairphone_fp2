@@ -15,3 +15,6 @@
 # Fairphone misc settings files
 /data/misc/fairphone                                        u:object_r:fp_misc_settings_file:s0
 /data/misc/fairphone/experimental_gles3                     u:object_r:fp_misc_settings_file:s0
+
+# Superuser's control sockets
+/dev/socket/su-daemon(/.*)?                                 u:object_r:superuser_device:s0
