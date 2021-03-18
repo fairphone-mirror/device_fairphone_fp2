@@ -113,9 +113,6 @@ telephony.lteOnCdmaDevice=0
 # enable voice path for PCM VoIP by default
 use.voice.path.for.pcm.voip=false
 
-#OEM unlocking
-ro.boot.flash.locked=0
-
 #enable OTG support
 persist.sys.isUsbOtgEnabled=true
 
