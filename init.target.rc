@@ -73,6 +73,7 @@ on post-fs-data
     mkdir /tombstones/wcnss 0771 system system
     mkdir /tombstones/dsps 0771 system system
     mkdir /data/usf 0700 system system
+    mkdir /data/camera 0770 media camera
 
 on boot
     insmod /system/lib/modules/adsprpc.ko
@@ -99,6 +100,14 @@ on boot
     chown system system /dev/cpuset/camera-daemon
     chown system system /dev/cpuset/camera-daemon/tasks
     chmod 0664 /dev/cpuset/camera-daemon/tasks
+
+service thermal-engine /vendor/bin/thermal-engine
+    class main
+    user root
+    group root
+    socket thermal-send-client stream 0666 system system
+    socket thermal-recv-client stream 0660 system system
+    socket thermal-recv-passive-client stream 0666 system system
 
 on zygote-start
    mkdir /data/misc/wifi 0770 wifi wifi
@@ -131,7 +140,8 @@ on property:bluetooth.hsic_ctrl=unbind_hsic
 service qcamerasvr /system/vendor/bin/mm-qcamera-daemon
     class late_start
     user camera
-    group camera system inet input graphics
+    group camera system inet input graphics gps
+    writepid /dev/cpuset/camera-daemon/tasks
 
 on property:sys.boot_completed=1
     start qrngp
@@ -145,14 +155,6 @@ service qosmgrd /system/bin/qosmgr /system/etc/qosmgr_rules.xml
    user system
    group system
    disabled
-
-service thermal-engine /system/vendor/bin/thermal-engine
-   class main
-   user system
-   socket thermal-send-client stream 0666 system system
-   socket thermal-recv-client stream 0660 system system
-   socket thermal-recv-passive-client stream 0666 system system
-   group root system diag
 
 service time_daemon /system/vendor/bin/time_daemon
    class late_start
