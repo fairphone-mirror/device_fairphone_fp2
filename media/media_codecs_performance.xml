@@ -72,8 +72,8 @@
             <Limit name="measured-frame-rate-176x144" range="337-357" />
         </MediaCodec>
         <MediaCodec name="c2.android.vp8.encoder" type="video/x-vnd.on2.vp8" update="true">
-            <Limit name="measured-frame-rate-320x180" range="275-275" />
-            <Limit name="measured-frame-rate-640x360" range="116-116" />
+            <Limit name="measured-frame-rate-320x180" range="89-92" />
+            <Limit name="measured-frame-rate-640x360" range="45-47" />
             <Limit name="measured-frame-rate-1280x720" range="32-32" />
             <Limit name="measured-frame-rate-1920x1080" range="13-13" />
         </MediaCodec>
