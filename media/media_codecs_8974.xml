@@ -53,6 +53,7 @@
     <Include href="media_codecs_google_telephony.xml" />
     <Settings>
         <Setting name="max-video-encoder-input-buffers" value="9" />
+        <Variant name="slow-cpu" enabled="true" />
     </Settings>
     <Encoders>
         <!-- Video Hardware  -->
