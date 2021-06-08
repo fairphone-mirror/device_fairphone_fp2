@@ -4,3 +4,5 @@ allow system_server ota_package_file:dir getattr;
 allow system_server storage_stub_file:dir getattr;
 
 set_prop(system_server, shutdown_reason_prop)
+
+get_prop(system_server, fp_misc_settings_prop)
