@@ -3,7 +3,7 @@ LOCAL_PATH := $(call my-dir)
 #----------------------------------------------------------------------
 # Compile Linux Kernel
 #----------------------------------------------------------------------
-ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
+ifeq ($(KERNEL_USE_PERF_CONFIG), false)
 ifeq ($(KERNEL_DEFCONFIG),)
 	KERNEL_DEFCONFIG := fairphone_defconfig
 endif

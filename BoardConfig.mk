@@ -3,6 +3,20 @@
 # Product-specific compile-time definitions.
 #
 
+# Check whether to use a perf or a debug kernel configuration.
+# Fairphone Open (sibon) releases are userdebug builds, so use a perf kernel there. Otherwise, both
+# userdebug and eng builds are considered debug configurations.
+KERNEL_USE_PERF_CONFIG=true
+ifeq ($(PRODUCT_FLAVOR), sibon)
+    ifneq (,$(filter eng,$(TARGET_BUILD_VARIANT)))
+        KERNEL_USE_PERF_CONFIG=false
+    endif
+else
+    ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
+        KERNEL_USE_PERF_CONFIG=false
+    endif
+endif
+
 #Architecture
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
@@ -133,7 +147,7 @@ TARGET_HAS_QC_KERNEL_SOURCE := true
 TARGET_KERNEL_APPEND_DTB := false
 TARGET_USES_64_BIT_BINDER := true
 
-ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
+ifeq ($(KERNEL_USE_PERF_CONFIG), false)
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
 else
 BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x3b7 ehci-hcd.park=3 androidboot.bootdevice=msm_sdcc.1
