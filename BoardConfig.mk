@@ -102,9 +102,6 @@ TARGET_SCREEN_DENSITY := 440
 
 # HIDL
 DEVICE_MANIFEST_FILE := device/fairphone/FP2/manifest.xml
-ifeq ($(PRODUCT_FLAVOR), gms)
-    DEVICE_MANIFEST_FILE += device/fairphone/FP2/manifest_gms.xml
-endif
 
 # FM
 BOARD_HAVE_QCOM_FM := true
