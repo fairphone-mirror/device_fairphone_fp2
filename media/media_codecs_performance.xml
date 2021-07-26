@@ -33,7 +33,7 @@
             <Limit name="measured-frame-rate-640x480" range="30-38" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.encoder.vp8" type="video/x-vnd.on2.vp8" update="true">
-            <Limit name="measured-frame-rate-320x180" range="47-47" />
+            <Limit name="measured-frame-rate-320x180" range="47-135" />
             <Limit name="measured-frame-rate-640x360" range="43-43" />
             <Limit name="measured-frame-rate-1280x720" range="34-35" />
             <Limit name="measured-frame-rate-1920x1080" range="31-31" />
@@ -93,7 +93,7 @@
         <MediaCodec name="OMX.qcom.video.decoder.vp8" type="video/x-vnd.on2.vp8" update="true">
             <Limit name="measured-frame-rate-320x180" range="141-317" />
             <Limit name="measured-frame-rate-640x360" range="130-319" />
-            <Limit name="measured-frame-rate-1280x720" range="186-190" />
+            <Limit name="measured-frame-rate-1280x720" range="186-433" />
             <Limit name="measured-frame-rate-1920x1080" range="209-210" />
         </MediaCodec>
         <MediaCodec name="OMX.google.h264.decoder" type="video/avc" update="true">
