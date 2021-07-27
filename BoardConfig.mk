@@ -144,10 +144,6 @@ TARGET_HAS_NO_WLAN_STATS := true
 BOARD_SEPOLICY_DIRS += \
     device/fairphone/FP2/sepolicy
 
-#Widevine
-BOARD_WIDEVINE_OEMCRYPTO_LEVEL := 3
-
-
 # WiFi
 BOARD_HAS_QCOM_WLAN              := true
 BOARD_HOSTAPD_DRIVER             := NL80211
