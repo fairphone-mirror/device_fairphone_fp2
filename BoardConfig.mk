@@ -4,17 +4,12 @@
 #
 
 # Check whether to use a perf or a debug kernel configuration.
-# Fairphone Open (sibon) releases are userdebug builds, so use a perf kernel there. Otherwise, both
-# userdebug and eng builds are considered debug configurations.
-KERNEL_USE_PERF_CONFIG=true
-ifeq ($(PRODUCT_FLAVOR), sibon)
-    ifneq (,$(filter eng,$(TARGET_BUILD_VARIANT)))
-        KERNEL_USE_PERF_CONFIG=false
-    endif
+# Always use perf kernel on user and userdebug builds. STS testing etc on
+# fp2-gms userdebuilds runs into performance issues when using the debug kernel.
+ifneq (,$(filter user userdebug,$(TARGET_BUILD_VARIANT)))
+    KERNEL_USE_PERF_CONFIG=true
 else
-    ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
-        KERNEL_USE_PERF_CONFIG=false
-    endif
+    KERNEL_USE_PERF_CONFIG=false
 endif
 
 #Architecture
