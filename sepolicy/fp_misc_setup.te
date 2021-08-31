@@ -1,4 +1,4 @@
-type fp_misc_setup, domain;
+type fp_misc_setup, domain, coredomain;
 type fp_misc_setup_exec, exec_type, file_type;
 
 # Allow for transition from init domain to fp_misc_setup
