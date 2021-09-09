@@ -7,7 +7,6 @@
 
 /sys/devices/mdp\.0/qcom,mdss_fb_primary\.[a-z0-9]+/leds/lcd-backlight(/.*)?  u:object_r:sysfs_graphics:s0
 
-/(vendor|system/vendor)/bin/init\.qcom\.fm\.sh              u:object_r:qti_init_shell_exec:s0
 /data/misc/fm(/.*)?                                         u:object_r:fm_data_file:s0
 
 /sys/devices/qpnp-bms-(.*)?/power_supply/bms(/.*)?          u:object_r:sysfs_battery_supply:s0
