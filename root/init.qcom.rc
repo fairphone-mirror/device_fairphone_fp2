@@ -314,8 +314,9 @@ service thermal-engine /vendor/bin/thermal-engine
 
 service time_daemon /vendor/bin/time_daemon
    class late_start
-   user root
-   group root
+   user system
+   group net_raw
+   capabilities SYS_TIME
 
 service adsprpcd /vendor/bin/adsprpcd
    class main
