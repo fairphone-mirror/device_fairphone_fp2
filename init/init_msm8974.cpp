@@ -77,7 +77,7 @@ void init_gles_properties()
 
 }
 
-void vendor_load_properties()
+void vendor_load_persist_properties()
 {
     init_gles_properties();
 }
