@@ -1,4 +1,5 @@
 persist.fp2.use_gyroscope           u:object_r:fp_misc_settings_prop:s0
+persist.fp2.use_bluetooth_le        u:object_r:fp_misc_settings_prop:s0
 
 persist.runtime.shutdown_planned    u:object_r:shutdown_reason_prop:s0
 runtime.last_shutdown_was_clean     u:object_r:shutdown_reason_prop:s0
